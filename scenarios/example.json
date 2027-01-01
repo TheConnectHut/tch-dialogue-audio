@@ -1,0 +1,18 @@
+{
+  "title": "A difficult change at work",
+  "context": "Two colleagues talk after one learns that their team's responsibilities are changing.",
+  "training_goal": "Practice reflecting feelings, asking open questions, and avoiding premature advice.",
+  "max_turns": 14,
+  "characters": [
+    {
+      "name": "Jordan",
+      "description": "A thoughtful colleague who feels overlooked and worried about losing meaningful work. They are trying to explain themselves but do not disclose everything at once.",
+      "voice_id": "replace-with-jordan-voice-id"
+    },
+    {
+      "name": "Sam",
+      "description": "Jordan's teammate. Sam is concerned about the change too, but expresses it differently and sometimes misunderstands Jordan.",
+      "voice_id": "replace-with-sam-voice-id"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: Generate roleplay audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario_file:
+        description: Path to a scenario JSON file in the repository
+        required: true
+        default: scenarios/example.json
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install audio tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
+      - name: Generate and voice roleplay
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          TTS_ENDPOINT: ${{ vars.TTS_ENDPOINT }}
+          TTS_API_KEY: ${{ secrets.TTS_API_KEY }}
+          SCENARIO_FILE: ${{ inputs.scenario_file }}
+        run: python scripts/generate_audio.py
+
+      - name: Upload roleplay audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: roleplay-audio
+          path: output/
+          if-no-files-found: error
